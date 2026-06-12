@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guía Paso a Paso – Compra de Aportes</title>
+  <meta name="description" content="Guía simple y paso a paso para calcular y comprar aportes y jubilarte. Incluye formularios ANSES, modelos de notas y calculadora." />
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --card:#f9fafb;
+      --border:#e5e7eb;
+      --wa:#25D366;
+      --wa-dark:#1faa55;
+      --shadow: 0 10px 30px rgba(0,0,0,.06);
+      --radius: 16px;
+      --max: 980px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:20px;}
+    .hero{
+      padding:26px 0 12px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+      align-items:center;
+    }
+    @media (max-width: 860px){
+      .hero{grid-template-columns: 1fr; padding-top:14px;}
+    }
+    .badge{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 12px;
+      border:1px solid var(--border);
+      background:var(--card);
+      border-radius:999px;
+      font-weight:600;
+      font-size:14px;
+      color:#0f172a;
+      width:fit-content;
+    }
+    h1{
+      margin:12px 0 10px;
+      font-size: clamp(26px, 3vw, 42px);
+      line-height:1.15;
+      letter-spacing:-.02em;
+    }
+    .sub{
+      margin:0 0 16px;
+      color:var(--muted);
+      font-size: clamp(15px, 1.4vw, 18px);
+    }
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+    .btn{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      padding:14px 16px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:800;
+      border:1px solid transparent;
+      box-shadow: var(--shadow);
+      white-space:nowrap;
+    }
+    .btn-wa{
+      background:var(--wa);
+      color:#0b1b12;
+    }
+    .btn-wa:hover{background:var(--wa-dark)}
+    .btn-ghost{
+      background:transparent;
+      border-color:var(--border);
+      box-shadow:none;
+      color:var(--text);
+      font-weight:700;
+    }
+    .note{
+      margin-top:10px;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .panel{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background:var(--card);
+      padding:16px;
+      box-shadow: var(--shadow);
+    }
+    .kpis{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+      margin-top:14px;
+    }
+    @media (max-width: 860px){
+      .kpis{grid-template-columns:1fr}
+    }
+    .kpi{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:14px;
+      background:#fff;
+    }
+    .kpi strong{display:block; font-size:16px}
+    .kpi span{color:var(--muted); font-size:13px}
+    section{padding:26px 0}
+    .sectionTitle{
+      font-size:24px;
+      margin:0 0 12px;
+      letter-spacing:-.01em;
+    }
+    .sectionSub{
+      margin:0 0 16px;
+      color:var(--muted);
+    }
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width: 860px){
+      .grid2{grid-template-columns:1fr}
+    }
+    .list{
+      margin:0;
+      padding-left:18px;
+      color:#0f172a;
+    }
+    .list li{margin:8px 0}
+    .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .chip{
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:999px;
+      padding:8px 10px;
+      font-size:13px;
+      color:#0f172a;
+      font-weight:600;
+    }
+    .priceBox{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background:#fff;
+      padding:18px;
+      box-shadow: var(--shadow);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .priceBox .left{
+      min-width:260px;
+    }
+    .priceBox del{
+      color:var(--muted);
+      font-weight:700;
+    }
+    .priceNow{
+      font-size:28px;
+      font-weight:900;
+      margin:6px 0 0;
+      letter-spacing:-.02em;
+    }
+    .small{
+      font-size:13px;
+      color:var(--muted);
+      margin-top:6px;
+    }
+    .faq{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      overflow:hidden;
+      background:#fff;
+      box-shadow: var(--shadow);
+    }
+    details{
+      padding:14px 16px;
+      border-top:1px solid var(--border);
+    }
+    details:first-child{border-top:none}
+    summary{
+      cursor:pointer;
+      font-weight:800;
+      list-style:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    details p{
+      margin:10px 0 0;
+      color:var(--muted);
+    }
+    .footerCta{
+      text-align:center;
+      padding:26px 0 40px;
+    }
+    .trust{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-top:10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .divider{
+      height:1px;
+      background:var(--border);
+      margin:10px 0 0;
+    }
+    .sticky{
+      position:fixed;
+      bottom:14px;
+      left:50%;
+      transform:translateX(-50%);
+      width:min(var(--max), calc(100% - 24px));
+      padding:12px;
+      background:rgba(255,255,255,.92);
+      border:1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      z-index:20;
+      backdrop-filter: blur(10px);
+    }
+    .sticky span{font-size:13px; color:var(--muted)}
+    @media (min-width: 980px){
+      .sticky{display:none}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========= CONFIG =========
+    1) Reemplazar WHATSAPP_NUMBER por el número conectado a ManyChat (WhatsApp).
+       Formato recomendado: 549XXXXXXXXXX (sin +, sin espacios).
+    2) Mensaje prellenado: "QUIERO MI GUÍA"
+  ============================ -->
+  <script>
+    // EDITAR ACÁ:
+    const WHATSAPP_NUMBER = "5490000000000"; // <-- reemplazar por el número del bot (ManyChat)
+    const PREFILL_MSG = "QUIERO MI GUÍA";
+
+    function waLink(message){
+      const base = "https://wa.me/";
+      return base + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const links = document.querySelectorAll("[data-wa]");
+      links.forEach(a => a.setAttribute("href", waLink(PREFILL_MSG)));
+    });
+  </script>
+
+  <main class="wrap">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <div class="badge">👋 Área de Jubilaciones • Centro Jurídico NOA</div>
+
+        <h1>Comprá tus aportes y avanzá con tu jubilación<br/>sin depender de nadie</h1>
+
+        <p class="sub">
+          Guía <strong>simple y paso a paso</strong> explicada sin palabras complicadas.
+          Incluye <strong>formularios ANSES</strong>, <strong>modelos de notas</strong> y <strong>calculadora</strong>.
+        </p>
+
+        <div class="ctaRow">
+          <a class="btn btn-wa" data-wa href="#">
+            💬 QUIERO MI GUÍA AHORA
+          </a>
+          <a class="btn btn-ghost" href="#video">
+            ▶ Ver el video
+          </a>
+        </div>
+
+        <div class="note">✅ Pago único (no es mensual). Envío digital tras verificación del pago.</div>
+      </div>
+
+      <div class="panel">
+        <strong style="font-size:16px;">¿Qué te llevás hoy?</strong>
+        <div class="kpis">
+          <div class="kpi">
+            <strong>📘 Guía PDF</strong>
+            <span>Explicada simple, paso a paso.</span>
+          </div>
+          <div class="kpi">
+            <strong>🎁 Bonus</strong>
+            <span>Formularios + notas + calculadora.</span>
+          </div>
+          <div class="kpi">
+            <strong>🇦🇷 Todo el país</strong>
+            <span>Leyes nacionales (ANSES).</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div style="margin-top:12px;">
+          <small class="small">
+            Si buscás otra cosa (turnos/asesoría/caso personal), te conviene hablar con una persona.
+            <br/>
+            <!-- Este número es el humano (no bot). EDITAR si hace falta. -->
+            WhatsApp humano: <strong>+54 9 388 313 9677</strong>
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEO -->
+    <section id="video">
+      <h2 class="sectionTitle">Mirá qué incluye exactamente la guía</h2>
+      <p class="sectionSub">
+        Video del Dr. <strong>Fabricio Reyes</strong> (especialista en jubilaciones, +500 jubilaciones exitosas).
+      </p>
+
+      <div class="panel" style="background:#fff;">
+        <!-- Reemplazar src por el link real del video (YouTube/Vimeo) -->
+        <div style="position:relative; padding-top:56.25%; border-radius:14px; overflow:hidden; border:1px solid var(--border);">
+          <iframe
+            src="https://www.youtube.com/embed/VIDEO_ID"
+            title="Video explicativo - Guía Paso a Paso"
+            style="position:absolute; inset:0; width:100%; height:100%; border:0;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="ctaRow" style="margin-top:14px;">
+          <a class="btn btn-wa" data-wa href="#">💬 QUIERO MI GUÍA POR WHATSAPP</a>
+          <span class="note">Si tenés dudas, te respondemos por WhatsApp.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUÉ INCLUYE -->
+    <section id="incluye">
+      <h2 class="sectionTitle">¿Qué incluye exactamente?</h2>
+      <p class="sectionSub">Todo explicado simple, para que lo puedas hacer por vos mismo.</p>
+
+      <div class="grid2">
+        <div class="panel">
+          <h3 style="margin:0 0 10px;">📘 La guía contiene</h3>
+          <ul class="list">
+            <li>Cómo comprar con la ley vieja / más económica (<strong>Ley 24.476</strong>)</li>
+            <li>Cómo comprar con la ley nueva / más costosa (<strong>Ley 27.705</strong>)</li>
+            <li>Cómo combinar ambas leyes si corresponde</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Explicado sin palabras difíciles</span>
+            <span class="chip">Ideal antes de ir a ANSES</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin:0 0 10px;">🎁 Bonus incluidos</h3>
+          <ul class="list">
+            <li><strong>Formularios</strong> de ANSES listos</li>
+            <li><strong>Modelos de notas</strong> para presentar</li>
+            <li><strong>Calculadora</strong> para saber cuánto podés comprar</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Te ahorra tiempo</span>
+            <span class="chip">Te da claridad</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ctaRow" style="margin-top:16px;">
+        <a class="btn btn-wa" data-wa href="#">💬 QUIERO MI GUÍA</a>
+        <span class="note">Te atendemos por WhatsApp.</span>
+      </div>
+    </section>
+
+    <!-- PARA QUIÉN ES -->
+    <section id="para-quien">
+      <h2 class="sectionTitle">¿Para quién es esta guía?</h2>
+      <div class="panel">
+        <ul class="list">
+          <li>Para quienes <strong>no llegan</strong> con los años de aportes</li>
+          <li>Para quienes quieren <strong>entender</strong> antes de ir a ANSES</li>
+          <li>Para quienes quieren hacerlo <strong>por su cuenta</strong>, con pasos claros</li>
+        </ul>
+        <div class="note">📌 Aplica en todo el país (leyes nacionales).</div>
+      </div>
+    </section>
+
+    <!-- PRECIO -->
+    <section id="precio">
+      <h2 class="sectionTitle">Precio</h2>
+      <div class="priceBox">
+        <div class="left">
+          <div><del>Precio normal $39.000</del></div>
+          <div class="priceNow">💲 Precio SOLO POR HOY: $19.900</div>
+          <div class="small">Pago único • No es mensual</div>
+        </div>
+        <div>
+          <a class="btn btn-wa" data-wa href="#">💬 QUIERO MI GUÍA AHORA</a>
+          <div class="small" style="text-align:right; margin-top:8px;">Te guiamos por WhatsApp.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2 class="sectionTitle">Preguntas frecuentes</h2>
+      <div class="faq">
+        <details>
+          <summary>¿Es por mes?</summary>
+          <p>No. Es <strong>pago único</strong>.</p>
+        </details>
+        <details>
+          <summary>¿Sirve en mi provincia?</summary>
+          <p>Sí. Son <strong>leyes nacionales</strong>, aplica en todo el país.</p>
+        </details>
+        <details>
+          <summary>¿Cuándo la recibo?</summary>
+          <p>Tras enviar el comprobante, verificamos el pago y enviamos el material <strong>el mismo día</strong>.</p>
+        </details>
+        <details>
+          <summary>¿Es digital?</summary>
+          <p>Sí. Se entrega en <strong>PDF</strong> (guía + bonus).</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="footerCta" id="cta-final">
+      <h2 class="sectionTitle" style="margin-bottom:8px;">Si querés avanzar hoy, empezá ahora.</h2>
+      <p class="sectionSub">Hacé clic y te atendemos por WhatsApp.</p>
+      <div class="ctaRow" style="justify-content:center;">
+        <a class="btn btn-wa" data-wa href="#">💬 QUIERO MI GUÍA POR WHATSAPP</a>
+      </div>
+      <div class="trust">
+        <span>✅ Material digital</span>
+        <span>✅ Pago único</span>
+        <span>✅ Envío tras verificación</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky CTA en mobile -->
+  <div class="sticky">
+    <span>💲 Hoy: $19.900 • Pago único</span>
+    <a class="btn btn-wa" data-wa href="#" style="padding:12px 14px; border-radius:999px; box-shadow:none;">QUIERO MI GUÍA</a>
+  </div>
+
+</body>
+</html>

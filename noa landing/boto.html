@@ -1,0 +1,106 @@
+<div class="video-wrapper">
+  <video id="video" src="1225.mp4" controls></video>
+
+  <!-- Botón sobre el video -->
+  <button id="cta-video" class="video-btn cta">
+    Ver oferta
+  </button>
+</div>
+
+<!-- Botón debajo del video -->
+<div class="cta-wrapper">
+  <button id="cta-below" class="video-btn1 cta">
+    Ver oferta
+  </button>
+</div>
+
+<style>
+.video-wrapper {
+  position: relative;
+  max-width: 800px;
+}
+
+/* CTA sobre el video */
+.video-btn {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(0,0,0,0.75);
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.video-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* CTA debajo del video */
+.video-btn1 {
+  position: relative; /* no absolute */
+  margin-top: 16px;
+  background: #000;
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.video-btn1.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+video {
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* Mobile: el CTA del video al centro */
+@media (max-width: 768px) {
+  .video-btn {
+    bottom: 10px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%) translateY(10px);
+  }
+
+  .video-btn.show {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+</style>
+
+<script>
+const video = document.getElementById("video");
+const ctaVideo = document.getElementById("cta-video");
+const ctaBelow = document.getElementById("cta-below");
+
+let shown = false;
+
+video.addEventListener("timeupdate", () => {
+  if (video.currentTime >= 60 && !shown) {
+    ctaVideo.classList.add("show");
+    ctaBelow.classList.add("show");
+    shown = true;
+  }
+});
+</script>
